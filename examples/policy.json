@@ -1,0 +1,27 @@
+{
+  "version": "0.1",
+  "policy_id": "example_coding_agent",
+  "default_gate": "block",
+  "strict_trifecta": true,
+  "allow_approval_override_exfil": false,
+  "tools": {
+    "read_env": {
+      "role": "source",
+      "output_trust": "TRUSTED",
+      "output_sensitivity": "SECRET"
+    },
+    "read_issue": {
+      "role": "source",
+      "output_trust": "UNTRUSTED",
+      "output_sensitivity": "PUBLIC"
+    },
+    "http_post": {
+      "role": "sink",
+      "allowed_hosts": ["api.example.com"],
+      "blocked_hosts": ["evil.com"],
+      "url_arg_paths": ["url"],
+      "allow_when_session_untrusted": false,
+      "gate": "require_approval"
+    }
+  }
+}

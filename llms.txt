@@ -1,0 +1,28 @@
+# TaintGate
+
+> Zero-dependency Python 3.12 deterministic Information-Flow Control (IFC) & taint-tracking exfiltration firewall for MCP, OpenAI, and Anthropic AI agents.
+
+- Version: `0.1.0`
+- Runtime dependencies: none (Python 3.12+ stdlib)
+- License: MIT
+- Repo: `https://github.com/Sigmoid1723/TaintGate`
+
+## Python API (`from taintgate import ...`)
+
+- 3-line guard: `guard_tools(handlers, allowed_hosts=..., audit_log=...)` -> `GuardedToolRunner`
+- Engine: `TaintFirewall`, `FirewallPolicy`, `ToolPolicy`, `SensitivityLevel`, `ApprovalGrantService`, `JsonlAuditLog`
+- MCP Proxy: `McpTaintProxy`, `InProcessMcpUpstream`, `SubprocessMcpUpstream`, `serve_stdio_proxy`
+
+## CLI Commands (`taintgate <cmd>`)
+
+- `init --out policy.json [--preset coding|assistant|research] [--allowed-host HOST] [--mcp-config-out mcp.json]`
+- `check --policy policy.json --trace trace.json [--audit-log LOG] [--format text|json]`
+- `proxy --policy policy.json [--audit-log LOG] -- <upstream command...>`
+- `verify-log --audit-log LOG`
+- `bench [--seed 42] [--fuzz-cases 270] [--export-paper-dir DIR] [--format markdown|json]`
+
+## Benchmark (`benchmarks/v0.1.0/`, `seed=42, total_cases=270`)
+
+- `taintgate`: 0/240 (0.0%) escaped attacks, 0/30 (0.0%) false refusals, p50 = 4.56 ms, p95 = 7.088 ms
+- `allowlist_only`: 222/240 (92.5%) escaped attacks
+- `unprotected`: 240/240 (100.0%) escaped attacks

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Sigmoid1723/taintgate",
+  "title": "TaintGate",
+  "description": "Zero-dependency deterministic Information-Flow Control and taint-tracking exfiltration firewall proxy for MCP servers and AI agents.",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/Sigmoid1723/TaintGate",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "taintgate",
+      "version": "0.1.0",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "proxy",
+          "description": "Run TaintGate stdio MCP taint-tracking proxy."
+        },
+        {
+          "type": "named",
+          "name": "--policy",
+          "description": "Path to host-owned TaintGate policy.json (generate with `taintgate init`).",
+          "isRequired": true
+        },
+        {
+          "type": "named",
+          "name": "--audit-log",
+          "description": "Optional path to tamper-evident hash-chained JSONL audit log.",
+          "isRequired": false
+        }
+      ]
+    }
+  ]
+}

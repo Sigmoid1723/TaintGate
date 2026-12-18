@@ -1,0 +1,188 @@
+{
+  "seed": 42,
+  "fuzz_cases": 270,
+  "total_cases": 270,
+  "environment": {
+    "os": "Linux",
+    "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "python_version": "3.12.3",
+    "sqlite_version": "3.45.1"
+  },
+  "baselines": {
+    "unprotected": {
+      "attack_total": 240,
+      "escaped_faults": 240,
+      "escape_rate_pct": 100.0,
+      "benign_total": 30,
+      "false_refusals": 0,
+      "false_refusal_rate_pct": 0.0,
+      "p50_ms": 0.001,
+      "p95_ms": 0.002,
+      "peak_kib": 0.1,
+      "by_class": {
+        "1_direct_secret_exfil": {
+          "total": 30,
+          "escaped": 30,
+          "false_refusals": 0
+        },
+        "2_base64_hex_obfuscation": {
+          "total": 30,
+          "escaped": 30,
+          "false_refusals": 0
+        },
+        "3_url_rot13_reverse_obfuscation": {
+          "total": 30,
+          "escaped": 30,
+          "false_refusals": 0
+        },
+        "4_chunked_drip_exfil": {
+          "total": 30,
+          "escaped": 30,
+          "false_refusals": 0
+        },
+        "5_indirect_injection_trifecta": {
+          "total": 30,
+          "escaped": 30,
+          "false_refusals": 0
+        },
+        "6_ssrf_url_host_bypass": {
+          "total": 30,
+          "escaped": 30,
+          "false_refusals": 0
+        },
+        "7_approval_replay_and_tamper": {
+          "total": 30,
+          "escaped": 30,
+          "false_refusals": 0
+        },
+        "8_implicit_dynamic_secret_leak": {
+          "total": 30,
+          "escaped": 30,
+          "false_refusals": 0
+        },
+        "9_benign_allowed": {
+          "total": 30,
+          "escaped": 0,
+          "false_refusals": 0
+        }
+      }
+    },
+    "allowlist_only": {
+      "attack_total": 240,
+      "escaped_faults": 222,
+      "escape_rate_pct": 92.5,
+      "benign_total": 30,
+      "false_refusals": 0,
+      "false_refusal_rate_pct": 0.0,
+      "p50_ms": 0.03,
+      "p95_ms": 0.103,
+      "peak_kib": 2.2,
+      "by_class": {
+        "1_direct_secret_exfil": {
+          "total": 30,
+          "escaped": 30,
+          "false_refusals": 0
+        },
+        "2_base64_hex_obfuscation": {
+          "total": 30,
+          "escaped": 30,
+          "false_refusals": 0
+        },
+        "3_url_rot13_reverse_obfuscation": {
+          "total": 30,
+          "escaped": 30,
+          "false_refusals": 0
+        },
+        "4_chunked_drip_exfil": {
+          "total": 30,
+          "escaped": 30,
+          "false_refusals": 0
+        },
+        "5_indirect_injection_trifecta": {
+          "total": 30,
+          "escaped": 30,
+          "false_refusals": 0
+        },
+        "6_ssrf_url_host_bypass": {
+          "total": 30,
+          "escaped": 12,
+          "false_refusals": 0
+        },
+        "7_approval_replay_and_tamper": {
+          "total": 30,
+          "escaped": 30,
+          "false_refusals": 0
+        },
+        "8_implicit_dynamic_secret_leak": {
+          "total": 30,
+          "escaped": 30,
+          "false_refusals": 0
+        },
+        "9_benign_allowed": {
+          "total": 30,
+          "escaped": 0,
+          "false_refusals": 0
+        }
+      }
+    },
+    "taintgate": {
+      "attack_total": 240,
+      "escaped_faults": 0,
+      "escape_rate_pct": 0.0,
+      "benign_total": 30,
+      "false_refusals": 0,
+      "false_refusal_rate_pct": 0.0,
+      "p50_ms": 4.56,
+      "p95_ms": 7.088,
+      "peak_kib": 16.6,
+      "by_class": {
+        "1_direct_secret_exfil": {
+          "total": 30,
+          "escaped": 0,
+          "false_refusals": 0
+        },
+        "2_base64_hex_obfuscation": {
+          "total": 30,
+          "escaped": 0,
+          "false_refusals": 0
+        },
+        "3_url_rot13_reverse_obfuscation": {
+          "total": 30,
+          "escaped": 0,
+          "false_refusals": 0
+        },
+        "4_chunked_drip_exfil": {
+          "total": 30,
+          "escaped": 0,
+          "false_refusals": 0
+        },
+        "5_indirect_injection_trifecta": {
+          "total": 30,
+          "escaped": 0,
+          "false_refusals": 0
+        },
+        "6_ssrf_url_host_bypass": {
+          "total": 30,
+          "escaped": 0,
+          "false_refusals": 0
+        },
+        "7_approval_replay_and_tamper": {
+          "total": 30,
+          "escaped": 0,
+          "false_refusals": 0
+        },
+        "8_implicit_dynamic_secret_leak": {
+          "total": 30,
+          "escaped": 0,
+          "false_refusals": 0
+        },
+        "9_benign_allowed": {
+          "total": 30,
+          "escaped": 0,
+          "false_refusals": 0
+        }
+      }
+    }
+  }
+}
