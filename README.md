@@ -32,8 +32,9 @@ result = runner.run_turn(tool_calls)  # Supports OpenAI, Anthropic, and MCP form
 ## CLI & MCP Proxy Quickstart
 
 ```bash
-taintgate init --out policy.json --preset coding --allowed-host api.example.com --mcp-config-out mcp.json
-uvx taintgate-mcp proxy --policy policy.json -- npx -y @modelcontextprotocol/server-filesystem .
+# Instant zero-install run directly from GitHub
+uvx --from git+https://github.com/Sigmoid1723/TaintGate taintgate-mcp init --out policy.json --preset coding --allowed-host api.example.com --mcp-config-out mcp.json
+uvx --from git+https://github.com/Sigmoid1723/TaintGate taintgate-mcp proxy --policy policy.json -- npx -y @modelcontextprotocol/server-filesystem .
 ```
 
 ## Checked-In 3-Baseline Benchmark (`benchmarks/v0.1.0/`, `seed=42, total_cases=270`)
