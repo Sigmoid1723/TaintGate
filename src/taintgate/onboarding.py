@@ -118,7 +118,7 @@ def build_mcp_proxy_config(
 ) -> dict[str, Any]:
     """Generate a ready-to-paste MCP client configuration wrapping an upstream stdio MCP server."""
     args = [
-        "taintgate",
+        "taintgate-mcp",
         "proxy",
         "--policy",
         str(Path(policy_path).resolve(strict=False)),

@@ -1,5 +1,7 @@
 # TaintGate
 
+<!-- mcp-name: io.github.Sigmoid1723/taintgate -->
+
 [![CI](https://github.com/Sigmoid1723/TaintGate/actions/workflows/ci.yml/badge.svg)](https://github.com/Sigmoid1723/TaintGate/actions/workflows/ci.yml)
 ![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue)
 ![Zero Dependencies](https://img.shields.io/badge/runtime%20deps-0-brightgreen)
@@ -31,7 +33,7 @@ result = runner.run_turn(tool_calls)  # Supports OpenAI, Anthropic, and MCP form
 
 ```bash
 taintgate init --out policy.json --preset coding --allowed-host api.example.com --mcp-config-out mcp.json
-uvx taintgate proxy --policy policy.json -- npx -y @modelcontextprotocol/server-filesystem .
+uvx taintgate-mcp proxy --policy policy.json -- npx -y @modelcontextprotocol/server-filesystem .
 ```
 
 ## Checked-In 3-Baseline Benchmark (`benchmarks/v0.1.0/`, `seed=42, total_cases=270`)

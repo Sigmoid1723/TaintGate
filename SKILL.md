@@ -11,7 +11,7 @@ Use **TaintGate** whenever an AI agent combines private/sensitive local tools (`
 
 ```bash
 taintgate init --out policy.json --preset coding --allowed-host api.example.com --mcp-config-out mcp.json
-uvx taintgate proxy --policy policy.json -- <upstream-mcp-command>
+uvx taintgate-mcp proxy --policy policy.json -- <upstream-mcp-command>
 ```
 
 ## 3-Line Python Guard

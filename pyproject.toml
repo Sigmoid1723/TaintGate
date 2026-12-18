@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "taintgate"
+name = "taintgate-mcp"
 version = "0.2.0"
 description = "Zero-dependency deterministic Information-Flow Control and taint-tracking exfiltration firewall for MCP and AI agents"
 readme = "README.md"
@@ -27,6 +27,7 @@ dev = ["pytest>=7.4", "pyright>=1.1"]
 
 [project.scripts]
 taintgate = "taintgate.cli:main"
+taintgate-mcp = "taintgate.cli:main"
 
 [project.urls]
 Homepage = "https://github.com/Sigmoid1723/TaintGate"
