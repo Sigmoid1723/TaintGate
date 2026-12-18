@@ -3,6 +3,7 @@
 <!-- mcp-name: io.github.Sigmoid1723/taintgate -->
 
 [![CI](https://github.com/Sigmoid1723/TaintGate/actions/workflows/ci.yml/badge.svg)](https://github.com/Sigmoid1723/TaintGate/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/taintgate-mcp)](https://pypi.org/project/taintgate-mcp/)
 ![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue)
 ![Zero Dependencies](https://img.shields.io/badge/runtime%20deps-0-brightgreen)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
@@ -32,9 +33,9 @@ result = runner.run_turn(tool_calls)  # Supports OpenAI, Anthropic, and MCP form
 ## CLI & MCP Proxy Quickstart
 
 ```bash
-# Instant zero-install run directly from GitHub
-uvx --from git+https://github.com/Sigmoid1723/TaintGate taintgate-mcp init --out policy.json --preset coding --allowed-host api.example.com --mcp-config-out mcp.json
-uvx --from git+https://github.com/Sigmoid1723/TaintGate taintgate-mcp proxy --policy policy.json -- npx -y @modelcontextprotocol/server-filesystem .
+# Run directly from PyPI via uvx (or `pip install taintgate-mcp`)
+uvx taintgate-mcp init --out policy.json --preset coding --allowed-host api.example.com --mcp-config-out mcp.json
+uvx taintgate-mcp proxy --policy policy.json -- npx -y @modelcontextprotocol/server-filesystem .
 ```
 
 ## Checked-In 3-Baseline Benchmark (`benchmarks/v0.1.0/`, `seed=42, total_cases=270`)
