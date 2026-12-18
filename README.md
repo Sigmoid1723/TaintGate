@@ -45,6 +45,7 @@ uvx taintgate proxy --policy policy.json -- npx -y @modelcontextprotocol/server-
 ## Documentation & Discovery
 
 - Architecture & IFC lattice: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+- Launch & publishing playbook: [docs/LAUNCH_PLAYBOOK.md](docs/LAUNCH_PLAYBOOK.md)
 - Security model & threat boundaries: [SECURITY.md](SECURITY.md)
 - Agent skill & machine-readable index: [SKILL.md](SKILL.md), [llms.txt](llms.txt), [server.json](server.json)
 - Benchmark bundle: [benchmarks/v0.1.0/summary_tables.md](benchmarks/v0.1.0/summary_tables.md), [benchmarks/v0.1.0/reproduce.sh](benchmarks/v0.1.0/reproduce.sh)

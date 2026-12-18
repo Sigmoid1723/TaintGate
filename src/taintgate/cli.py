@@ -12,6 +12,7 @@ from taintgate.bench.export import export_paper_artifacts
 from taintgate.bench.runner import format_markdown, run_benchmark
 from taintgate.core.audit import JsonlAuditLog
 from taintgate.core.engine import TaintFirewall
+from taintgate.core.preview import format_decision
 from taintgate.core.serialization import load_policy_file, policy_to_dict
 from taintgate.mcp.proxy import McpTaintProxy, SubprocessMcpUpstream, serve_stdio_proxy
 from taintgate.onboarding import build_mcp_proxy_config, preset_policy
@@ -83,6 +84,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             return 2
 
         results: list[dict[str, Any]] = []
+        decisions_obj = []
         blocked = 0
         for item in trace:
             tool = str(item["tool"])
@@ -92,15 +94,14 @@ def main(argv: Sequence[str] | None = None) -> int:
                 blocked += 1
             elif "output" in item:
                 fw.record_tool_output(tool, targs, item["output"])
+            decisions_obj.append(dec)
             results.append(dec.to_canonical_dict())
 
         if args.format == "json":
             print(json.dumps({"total": len(results), "blocked": blocked, "decisions": results}, indent=2))
         else:
-            for r in results:
-                codes = [f["code"] for f in r["findings"]]
-                extra = f" findings={codes}" if codes else ""
-                print(f"{r['tool_name']}: {r['verdict']}{extra}")
+            for dec in decisions_obj:
+                print(format_decision(dec))
         return 0 if blocked == 0 else 2
 
     if args.command == "proxy":

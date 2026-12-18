@@ -105,6 +105,9 @@ class FirewallPolicy:
     version: str
     policy_id: str
     tools: dict[str, ToolPolicy]
+    tool_patterns: dict[str, ToolPolicy] = field(default_factory=dict)
+    auto_infer_unlisted: bool = True
+    default_allowed_hosts: tuple[str, ...] = ()
     default_gate: GateAction = "block"
     strict_trifecta: bool = True
     allow_approval_override_exfil: bool = False
@@ -117,6 +120,9 @@ class FirewallPolicy:
             "version": self.version,
             "policy_id": self.policy_id,
             "tools": {k: self.tools[k].to_canonical_dict() for k in sorted(self.tools)},
+            "tool_patterns": {k: self.tool_patterns[k].to_canonical_dict() for k in sorted(self.tool_patterns)},
+            "auto_infer_unlisted": self.auto_infer_unlisted,
+            "default_allowed_hosts": list(self.default_allowed_hosts),
             "default_gate": self.default_gate,
             "strict_trifecta": self.strict_trifecta,
             "allow_approval_override_exfil": self.allow_approval_override_exfil,

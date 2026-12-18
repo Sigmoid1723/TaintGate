@@ -71,7 +71,7 @@ def test_mcp_proxy_strict_handshake_and_exfil_blocking() -> None:
 
     responses = [json.loads(line) for line in stdout.getvalue().splitlines() if line.strip()]
     assert [r["id"] for r in responses] == [1, 2, 3, 4, 5, 6]
-    assert responses[0]["result"]["serverInfo"] == {"name": "taintgate", "version": "0.1.0"}
+    assert responses[0]["result"]["serverInfo"] == {"name": "taintgate", "version": "0.2.0"}
     assert responses[1]["result"] == {}
     tool_names = {t["name"] for t in responses[2]["result"]["tools"]}
     assert {"read_secret", "read_web", "send_webhook", "taintgate_session_status"} <= tool_names

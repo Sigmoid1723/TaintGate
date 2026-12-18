@@ -147,7 +147,7 @@ class SubprocessMcpUpstream:
             {
                 "protocolVersion": "2024-11-05",
                 "capabilities": {},
-                "clientInfo": {"name": "taintgate-proxy", "version": "0.1.0"},
+                "clientInfo": {"name": "taintgate-proxy", "version": "0.2.0"},
             },
         )
         self.notify("notifications/initialized")
@@ -241,7 +241,7 @@ class McpTaintProxy:
                 {
                     "protocolVersion": "2024-11-05",
                     "capabilities": {"tools": {}},
-                    "serverInfo": {"name": "taintgate", "version": "0.1.0"},
+                    "serverInfo": {"name": "taintgate", "version": "0.2.0"},
                 },
             )
 

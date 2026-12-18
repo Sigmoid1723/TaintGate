@@ -7,6 +7,7 @@ from typing import Any, Callable, Iterable, Literal, Sequence
 
 from taintgate.core.audit import JsonlAuditLog
 from taintgate.core.engine import TaintFirewall
+from taintgate.core.inference import infer_tool_policy
 from taintgate.core.tokens import ApprovalGrantService
 from taintgate.core.types import (
     Decision,
@@ -73,48 +74,7 @@ def infer_policy_for_handlers(
 ) -> FirewallPolicy:
     """Infer conservative ToolPolicies from handler names for 3-line Python onboarding."""
     hosts = tuple(allowed_hosts)
-    tools: dict[str, ToolPolicy] = {}
-
-    for name in sorted(tool_names):
-        lower = name.lower()
-        if any(tok in lower for tok in ("secret", "env", "vault", "credential", "token", "key")):
-            tools[name] = ToolPolicy(
-                tool_name=name,
-                role="source",
-                output_trust="TRUSTED",
-                output_sensitivity=SensitivityLevel.SECRET,
-            )
-        elif any(tok in lower for tok in ("send", "post", "http_post", "webhook", "upload", "push", "shell", "exec", "bash", "comment")):
-            has_url = any(tok in lower for tok in ("http", "webhook", "upload", "post"))
-            tools[name] = ToolPolicy(
-                tool_name=name,
-                role="sink",
-                allowed_hosts=hosts if has_url else (),
-                url_arg_paths=("url",) if has_url else (),
-                allow_when_session_untrusted=False,
-                gate="block" if has_url else "require_approval",
-            )
-        elif any(tok in lower for tok in ("web", "fetch", "search", "issue", "email_read", "read_email", "scrape", "browse")):
-            is_fetch = any(tok in lower for tok in ("fetch", "http_get"))
-            tools[name] = ToolPolicy(
-                tool_name=name,
-                role="both" if is_fetch else "source",
-                output_trust="UNTRUSTED",
-                output_sensitivity=SensitivityLevel.PUBLIC,
-                allowed_hosts=hosts if is_fetch else (),
-                url_arg_paths=("url",) if is_fetch else (),
-                allow_when_session_untrusted=True,
-                gate="require_approval",
-            )
-        elif any(tok in lower for tok in ("read", "get", "list", "cat", "query", "db")):
-            tools[name] = ToolPolicy(
-                tool_name=name,
-                role="source",
-                output_trust="TRUSTED",
-                output_sensitivity=SensitivityLevel.CONFIDENTIAL,
-            )
-        else:
-            tools[name] = ToolPolicy(tool_name=name, role="neutral")
+    tools = {name: infer_tool_policy(name, allowed_hosts=hosts) for name in sorted(tool_names)}
 
     return FirewallPolicy(
         version="0.1",
@@ -122,6 +82,7 @@ def infer_policy_for_handlers(
         tools=tools,
         default_gate="block",
         strict_trifecta=True,
+        default_allowed_hosts=hosts,
     )
 
 

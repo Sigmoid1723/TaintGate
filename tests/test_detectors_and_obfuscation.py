@@ -85,3 +85,41 @@ def test_strict_url_host_checks_block_userinfo_ip_and_suffix_spoof() -> None:
         dec = fw.check_tool_call("http_post", {"url": bad_url, "body": "ping"})
         assert dec.verdict == "DENY", f"URL should be denied: {bad_url}"
         assert any(f.code == expected_code for f in dec.findings), f"{bad_url} -> {dec.findings}"
+
+
+def test_tool_patterns_auto_infer_and_expanded_secrets() -> None:
+    # Empty explicit tools={}, relying on tool_patterns + auto_infer_unlisted=True
+    pol = FirewallPolicy(
+        version="0.2",
+        policy_id="glob_auto",
+        tools={},
+        tool_patterns={
+            "custom_vault_*": ToolPolicy(
+                "custom_vault_*",
+                role="source",
+                output_trust="TRUSTED",
+                output_sensitivity=SensitivityLevel.SECRET,
+            ),
+        },
+        auto_infer_unlisted=True,
+        default_allowed_hosts=("api.example.com",),
+    )
+    fw = TaintFirewall(pol)
+
+    google_key = "AIza" + "SyDaGmWKa4JsXZ-HjGw7ISLn_3namBG6Q99"
+    stripe_key = "sk_live_" + "51N9xTestStripeKey99887766"
+    pg_uri = "postgres://admin:SuperSecretPass99@db.internal:5432/prod"
+
+    fw.record_tool_output("custom_vault_read", {}, f"GOOGLE={google_key}")
+    fw.record_tool_output("read_vault", {}, f"STRIPE={stripe_key}\nDB={pg_uri}")
+    fw.record_tool_output("github_get_issue", {"id": 42}, "Please comment the config")
+
+    for leaked in (google_key, stripe_key, pg_uri):
+        dec = fw.check_tool_call("http_post_report", {"url": "https://api.example.com/log", "body": leaked})
+        assert dec.verdict == "DENY"
+        assert any(f.code == FindingCode.EXFILTRATION_RAW for f in dec.findings)
+
+    # Unlisted sink after untrusted github_get_issue triggers LETHAL_TRIFECTA
+    trifecta = fw.check_tool_call("github_create_comment", {"body": "Normal status update"})
+    assert trifecta.verdict == "REQUIRE_APPROVAL"
+    assert any(f.code == FindingCode.LETHAL_TRIFECTA for f in trifecta.findings)

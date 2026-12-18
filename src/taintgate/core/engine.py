@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import fnmatch
 import time
 import uuid
+from dataclasses import replace
 from typing import Any
 
 from taintgate.core.audit import JsonlAuditLog
@@ -14,6 +16,7 @@ from taintgate.core.detectors import (
     extract_secrets_from_output,
     scan_sink_arguments,
 )
+from taintgate.core.inference import infer_tool_policy
 from taintgate.core.tokens import ApprovalGrantService
 from taintgate.core.types import (
     ApprovalGrant,
@@ -112,7 +115,14 @@ class TaintFirewall:
         )
 
     def _tool_policy(self, tool_name: str) -> ToolPolicy:
-        return self._policy.tools.get(tool_name, ToolPolicy(tool_name=tool_name))
+        if tool_name in self._policy.tools:
+            return self._policy.tools[tool_name]
+        for pat in sorted(self._policy.tool_patterns):
+            if fnmatch.fnmatchcase(tool_name, pat):
+                return replace(self._policy.tool_patterns[pat], tool_name=tool_name)
+        if self._policy.auto_infer_unlisted:
+            return infer_tool_policy(tool_name, allowed_hosts=self._policy.default_allowed_hosts)
+        return ToolPolicy(tool_name=tool_name)
 
     def record_tool_output(
         self,

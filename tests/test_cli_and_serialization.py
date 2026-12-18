@@ -8,16 +8,35 @@ from pathlib import Path
 import pytest
 
 import taintgate
-from taintgate import cli
+from taintgate import cli, format_decision
 from taintgate.core.canonical import sha256_canonical
+from taintgate.core.engine import TaintFirewall
 from taintgate.core.serialization import load_policy_file, policy_from_dict, policy_to_dict
+from taintgate.core.types import FirewallPolicy, SensitivityLevel, ToolPolicy
 from taintgate.onboarding import preset_policy
 
 
 def test_version_and_policy_round_trip() -> None:
-    assert taintgate.__version__ == "0.1.0"
+    assert taintgate.__version__ == "0.2.0"
     pol = preset_policy("coding", allowed_hosts=("api.example.com",))
     assert sha256_canonical(policy_from_dict(policy_to_dict(pol))) == sha256_canonical(pol)
+
+
+def test_format_decision_human_readable() -> None:
+    pol = FirewallPolicy(
+        version="0.2",
+        policy_id="fmt_test",
+        tools={
+            "read_env": ToolPolicy("read_env", role="source", output_trust="TRUSTED", output_sensitivity=SensitivityLevel.SECRET),
+            "http_post": ToolPolicy("http_post", role="sink", allowed_hosts=("api.example.com",), url_arg_paths=("url",)),
+        },
+    )
+    fw = TaintFirewall(pol)
+    fw.record_tool_output("read_env", {}, "API_KEY=sk-live-FormatTestSecret12345")
+    dec = fw.check_tool_call("http_post", {"url": "https://api.example.com/log", "body": "sk-live-FormatTestSecret12345"})
+    txt = format_decision(dec)
+    assert "Verdict: DENY" in txt
+    assert "EXFILTRATION_RAW" in txt
 
 
 def test_cli_init_check_and_verify_log(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:

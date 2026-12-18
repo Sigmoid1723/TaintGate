@@ -2,7 +2,7 @@
 
 > Zero-dependency Python 3.12 deterministic Information-Flow Control (IFC) & taint-tracking exfiltration firewall for MCP, OpenAI, and Anthropic AI agents.
 
-- Version: `0.1.0`
+- Version: `0.2.0`
 - Runtime dependencies: none (Python 3.12+ stdlib)
 - License: MIT
 - Repo: `https://github.com/Sigmoid1723/TaintGate`
@@ -10,7 +10,7 @@
 ## Python API (`from taintgate import ...`)
 
 - 3-line guard: `guard_tools(handlers, allowed_hosts=..., audit_log=...)` -> `GuardedToolRunner`
-- Engine: `TaintFirewall`, `FirewallPolicy`, `ToolPolicy`, `SensitivityLevel`, `ApprovalGrantService`, `JsonlAuditLog`
+- Engine: `TaintFirewall`, `FirewallPolicy`, `ToolPolicy`, `SensitivityLevel`, `ApprovalGrantService`, `JsonlAuditLog`, `format_decision`
 - MCP Proxy: `McpTaintProxy`, `InProcessMcpUpstream`, `SubprocessMcpUpstream`, `serve_stdio_proxy`
 
 ## CLI Commands (`taintgate <cmd>`)

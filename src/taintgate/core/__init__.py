@@ -2,6 +2,7 @@
 
 from taintgate.core.audit import AuditChainVerificationResult, JsonlAuditLog
 from taintgate.core.engine import TaintFirewall
+from taintgate.core.preview import format_decision
 from taintgate.core.serialization import (
     grant_from_dict,
     grant_to_dict,
@@ -38,6 +39,7 @@ __all__ = [
     "TaintFirewall",
     "TaintLabel",
     "ToolPolicy",
+    "format_decision",
     "grant_from_dict",
     "grant_to_dict",
     "load_policy_file",

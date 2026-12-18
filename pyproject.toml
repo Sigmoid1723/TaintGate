@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "taintgate"
-version = "0.1.0"
+version = "0.2.0"
 description = "Zero-dependency deterministic Information-Flow Control and taint-tracking exfiltration firewall for MCP and AI agents"
 readme = "README.md"
 license = {file = "LICENSE"}
