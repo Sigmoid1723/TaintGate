@@ -4,6 +4,7 @@
 
 [![CI](https://github.com/Sigmoid1723/TaintGate/actions/workflows/ci.yml/badge.svg)](https://github.com/Sigmoid1723/TaintGate/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/taintgate-mcp)](https://pypi.org/project/taintgate-mcp/)
+[![TaintGate MCP server](https://glama.ai/mcp/servers/Sigmoid1723/TaintGate/badges/score.svg)](https://glama.ai/mcp/servers/Sigmoid1723/TaintGate)
 ![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue)
 ![Zero Dependencies](https://img.shields.io/badge/runtime%20deps-0-brightgreen)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
@@ -62,3 +63,7 @@ pytest -v
 PYTHONPATH=src python3 examples/quickstart_demo.py
 PYTHONPATH=src python3 -m taintgate bench --seed 42 --fuzz-cases 270 --format markdown
 ```
+
+## Glama MCP Server Listing
+
+TaintGate is listed on [Glama](https://glama.ai/mcp/servers/Sigmoid1723/TaintGate), where you can browse the server's tools, inspect its quality score, and test it online using [MCP Inspector](https://glama.ai/mcp/inspector).
